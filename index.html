@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Cross Academy - Hệ thống đào tạo nội bộ chuyên nghiệp</title>
+    <style>
+        :root {
+            /* Primitive Color Tokens */
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-teal-800: rgba(41, 150, 161, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+        
+            /* RGB versions for opacity control */
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+            --color-red-500-rgb: 192, 21, 47;
+            --color-red-400-rgb: 255, 84, 89;
+            --color-orange-500-rgb: 168, 75, 47;
+            --color-orange-400-rgb: 230, 129, 97;
+        
+            /* Background color tokens (Light Mode) */
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+            --color-bg-4: rgba(239, 68, 68, 0.08);
+            --color-bg-5: rgba(147, 51, 234, 0.08);
+            --color-bg-6: rgba(249, 115, 22, 0.08);
+            --color-bg-7: rgba(236, 72, 153, 0.08);
+            --color-bg-8: rgba(6, 182, 212, 0.08);
+        
+            /* Semantic Color Tokens (Light Mode) */
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-error: var(--color-red-500);
+            --color-success: var(--color-teal-500);
+            --color-warning: var(--color-orange-500);
+            --color-info: var(--color-slate-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+            --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+        
+            /* Common style patterns */
+            --focus-ring: 0 0 0 3px var(--color-focus-ring);
+            --focus-outline: 2px solid var(--color-primary);
+            --status-bg-opacity: 0.15;
+            --status-border-opacity: 0.25;
+        
+            /* Typography */
+            --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --font-size-xs: 11px;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-md: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --line-height-tight: 1.2;
+            --line-height-normal: 1.5;
+            --letter-spacing-tight: -0.01em;
+        
+            /* Spacing */
+            --space-0: 0;
+            --space-1: 1px;
+            --space-2: 2px;
+            --space-4: 4px;
+            --space-6: 6px;
+            --space-8: 8px;
+            --space-10: 10px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+        
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-base: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+        
+            /* Shadows */
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+        
+            /* Animation */
+            --duration-fast: 150ms;
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+        
+            /* Custom theme colors */
+            --gradient-primary: linear-gradient(135deg, #764ba2 0%, #3498db 100%);
+            --color-badge-red: #e74c3c;
+            --color-warning-bg: #ffc107;
+            --color-warning-text: #856404;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            line-height: var(--line-height-normal);
+            color: var(--color-text);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: var(--space-32) 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-16);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-16);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-32);
+            opacity: 0.9;
+        }
+
+        /* Navigation Styles */
+        .nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            padding: var(--space-16);
+            display: inline-block;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--space-24);
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            transition: all var(--duration-normal) var(--ease-standard);
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-16);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: var(--space-32) 0;
+        }
+
+        .section-title {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-24);
+            text-align: center;
+            color: var(--color-text);
+        }
+
+        .section-subtitle {
+            font-size: var(--font-size-xl);
+            color: var(--color-text-secondary);
+            text-align: center;
+            margin-bottom: var(--space-32);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Introduction Section */
+        .intro {
+            background: var(--color-bg-1);
+        }
+
+        .intro-text {
+            font-size: var(--font-size-lg);
+            line-height: 1.7;
+            color: var(--color-text-secondary);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-24);
+            margin-top: var(--space-32);
+        }
+
+        .card {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            border: 1px solid var(--color-card-border);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--duration-normal) var(--ease-standard);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-badge {
+            background: var(--color-badge-red);
+            color: white;
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-bold);
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--radius-sm);
+            display: inline-block;
+            margin-bottom: var(--space-16);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card h3 {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-12);
+            color: var(--color-text);
+        }
+
+        .card p {
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Management Section */
+        .management {
+            background: var(--color-warning-bg);
+            color: var(--color-warning-text);
+        }
+
+        .management .section-title,
+        .management .section-subtitle {
+            color: var(--color-warning-text);
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-20);
+            margin-top: var(--space-32);
+        }
+
+        .rule-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .rule-title {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-12);
+            color: var(--color-text);
+        }
+
+        .code-block {
+            background: var(--color-charcoal-700);
+            color: var(--color-gray-200);
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            font-family: var(--font-family-mono);
+            font-size: var(--font-size-sm);
+            margin: var(--space-12) 0;
+            overflow-x: auto;
+        }
+
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rule-list li {
+            padding: var(--space-4) 0;
+            border-bottom: 1px solid var(--color-border);
+            color: var(--color-text-secondary);
+        }
+
+        .rule-list li:last-child {
+            border-bottom: none;
+        }
+
+        .rule-list li::before {
+            content: "• ";
+            color: var(--color-primary);
+            font-weight: bold;
+            margin-right: var(--space-8);
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sitemap-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .sitemap-table th,
+        .sitemap-table td {
+            padding: var(--space-16);
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .sitemap-table th {
+            background: var(--color-bg-2);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text);
+            font-size: var(--font-size-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sitemap-table tr:hover {
+            background: var(--color-bg-1);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--color-bg-3);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-24);
+            margin-top: var(--space-32);
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: var(--space-20);
+        }
+
+        .contact-item h4 {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-12);
+            color: var(--color-text);
+        }
+
+        .contact-item p,
+        .contact-item a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: var(--font-size-md);
+        }
+
+        .contact-item a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-charcoal-700);
+            color: var(--color-gray-200);
+            padding: var(--space-32) 0;
+            text-align: center;
+        }
+
+        .footer p {
+            margin-bottom: var(--space-8);
+        }
+
+        .footer .sub-text {
+            opacity: 0.7;
+            font-size: var(--font-size-sm);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .nav ul {
+                flex-direction: column;
+                gap: var(--space-12);
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: var(--space-24) 0;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header" id="home">
+        <div class="header-content">
+            <h1>🎓 Cross Academy</h1>
+            <p>Hệ thống đào tạo nội bộ chuyên nghiệp</p>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home">Trang chủ</a></li>
+                    <li><a href="#playlists">Danh sách Playlist</a></li>
+                    <li><a href="#management">Quản lý</a></li>
+                    <li><a href="#sitemap">Sitemap</a></li>
+                    <li><a href="#contact">Liên hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Introduction Section -->
+    <section class="section intro" id="intro">
+        <div class="container">
+            <h2 class="section-title">🎯 Giới thiệu hệ thống</h2>
+            <div class="intro-text">
+                <p>Cross Academy là nền tảng đào tạo nội bộ toàn diện được thiết kế để hỗ trợ quá trình onboarding nhân sự mới, phát triển kỹ năng lãnh đạo và cung cấp kiến thức chuyên môn cho toàn bộ đội ngũ. Chúng tôi cam kết mang đến những khóa học chất lượng cao, phù hợp với từng vị trí và cấp độ trong tổ chức.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Playlist Section -->
+    <section class="section" id="playlists">
+        <div class="container">
+            <h2 class="section-title">📋 Hệ thống Playlist đào tạo</h2>
+            <div class="cards-grid">
+                <!-- HR Training Card -->
+                <div class="card" data-category="hr">
+                    <div class="card-badge">HR</div>
+                    <h3>HR Training</h3>
+                    <p>Đào tạo quy trình HR, hướng dẫn sử dụng hệ thống cho bộ phận nhân sự và các vị trí lãnh đạo. Bao gồm các chính sách, quy định và công cụ quản lý nhân sự.</p>
+                </div>
+
+                <!-- Project Training Card -->
+                <div class="card" data-category="project">
+                    <div class="card-badge">PROJECT</div>
+                    <h3>Project Training</h3>
+                    <p>Kiến thức và thông tin dự án thực tế, onboarding cho intern và nhân sự mới. Hướng dẫn quy trình làm việc, công cụ và phương pháp quản lý dự án hiệu quả.</p>
+                </div>
+
+                <!-- Executive Skills Card -->
+                <div class="card" data-category="executive">
+                    <div class="card-badge">INTERNAL_EXECUTIVE</div>
+                    <h3>Executive Skills</h3>
+                    <p>Đào tạo kỹ năng quản lý, kỹ năng chuyên môn cho cấp executive. Phát triển tư duy chiến lược, kỹ năng ra quyết định và quản lý đội nhóm cấp cao.</p>
+                </div>
+
+                <!-- Leader Skills Card -->
+                <div class="card" data-category="leader">
+                    <div class="card-badge">INTERNAL_LEADER</div>
+                    <h3>Leader Skills</h3>
+                    <p>Kỹ năng lãnh đạo, quản lý nhóm cho các vị trí leader. Bao gồm kỹ năng giao tiếp, động viên, phát triển đội nhóm và quản lý hiệu suất.</p>
+                </div>
+
+                <!-- ACA Courses Card -->
+                <div class="card" data-category="aca">
+                    <div class="card-badge">ACA</div>
+                    <h3>ACA Courses</h3>
+                    <p>Khóa học nội bộ chuyên sâu, hướng dẫn bán khóa học và phát triển năng lực cho nhân sự tiềm năng. Nội dung có thể thương mại hóa và mở rộng ra bên ngoài.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Management Section -->
+    <section class="section management" id="management">
+        <div class="container">
+            <h2 class="section-title">👨‍💼 Hướng dẫn quản lý nội dung</h2>
+            <p class="section-subtitle">🏷️ Quy tắc đặt tên video và mã số</p>
+            
+            <div class="rules-grid">
+                <!-- Rule 1 -->
+                <div class="rule-box">
+                    <h3 class="rule-title">Cấu trúc mã số</h3>
+                    <div class="code-block">
+[SỐ THỨ TỰ]_[MÃ DANH MUC]_[TÊN CHÍNH]
+
+Example: 001_PROJECT_VIET_AUSTRALIA
+                    </div>
+                </div>
+
+                <!-- Rule 2 -->
+                <div class="rule-box">
+                    <h3 class="rule-title">Các mã danh mục chuẩn</h3>
+                    <div class="code-block">
+HR - Đào tạo nhân sự
+PROJECT - Thông tin dự án
+INTERNAL_EXECUTIVE - Kỹ năng executive
+INTERNAL_LEADER - Kỹ năng leader
+ACA - Khóa học chuyên sâu
+                    </div>
+                </div>
+
+                <!-- Rule 3 -->
+                <div class="rule-box">
+                    <h3 class="rule-title">Quy tắc đặt tiêu đề</h3>
+                    <ul class="rule-list">
+                        <li>Sử dụng chữ in hoa cho mã danh mục</li>
+                        <li>Tên chính ngắn gọn, dễ hiểu</li>
+                        <li>Không sử dụng ký tự đặc biệt</li>
+                        <li>Thống nhất format trong cùng playlist</li>
+                    </ul>
+                </div>
+
+                <!-- Rule 4 -->
+                <div class="rule-box">
+                    <h3 class="rule-title">Mô tả video chuẩn</h3>
+                    <ul class="rule-list">
+                        <li>Nêu rõ đối tượng học: Intern/Nhân sự mới/Leader/Executive</li>
+                        <li>Mô tả ngắn gọn nội dung chính</li>
+                        <li>Thời lượng video và phần chính</li>
+                        <li>Link tài liệu đi kèm (nếu có)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sitemap Section -->
+    <section class="section" id="sitemap">
+        <div class="container">
+            <h2 class="section-title">🗺️ Sitemap Website</h2>
+            <div class="table-container">
+                <table class="sitemap-table">
+                    <thead>
+                        <tr>
+                            <th>Đường dẫn</th>
+                            <th>Nội dung/Mô tả</th>
+                            <th>Đối tượng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>/</td>
+                            <td>Trang chủ, giới thiệu tổng quan</td>
+                            <td>Tất cả</td>
+                        </tr>
+                        <tr>
+                            <td>/playlist-guide</td>
+                            <td>Giới thiệu mã định danh playlist</td>
+                            <td>Quản lý</td>
+                        </tr>
+                        <tr>
+                            <td>/hr-training</td>
+                            <td>Nội dung đào tạo HR</td>
+                            <td>HR, Leader</td>
+                        </tr>
+                        <tr>
+                            <td>/project-training</td>
+                            <td>Đào tạo dự án cho nhân sự mới</td>
+                            <td>Intern, Nhân viên mới</td>
+                        </tr>
+                        <tr>
+                            <td>/executive-skills</td>
+                            <td>Kỹ năng executive</td>
+                            <td>Executive</td>
+                        </tr>
+                        <tr>
+                            <td>/leader-skills</td>
+                            <td>Kỹ năng lãnh đạo</td>
+                            <td>Leader, Manager</td>
+                        </tr>
+                        <tr>
+                            <td>/aca-courses</td>
+                            <td>Khóa học chuyên sâu</td>
+                            <td>Nhân sự tiềm năng</td>
+                        </tr>
+                        <tr>
+                            <td>/how-to</td>
+                            <td>Hướng dẫn sử dụng, Q&amp;A</td>
+                            <td>Tất cả</td>
+                        </tr>
+                        <tr>
+                            <td>/contact</td>
+                            <td>Liên hệ hỗ trợ</td>
+                            <td>Tất cả</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">📞 Liên hệ &amp; Hỗ trợ</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h4>📺 Kênh YouTube</h4>
+                    <p><a href="https://www.youtube.com/channel/UCSgvyCQCwebsnTzYwQperZQ" target="_blank">Cross Academy Official</a></p>
+                </div>
+                <div class="contact-item">
+                    <h4>✉️ Email hỗ trợ</h4>
+                    <p><a href="mailto:training@crossacademy.vn">training@crossacademy.vn</a></p>
+                </div>
+                <div class="contact-item">
+                    <h4>📱 Hotline</h4>
+                    <p><a href="tel:0123456789">0123-456-789</a></p>
+                </div>
+                <div class="contact-item">
+                    <h4>⏰ Giờ hỗ trợ</h4>
+                    <p>8:00 - 17:30<br>(Thứ 2 - Thứ 6)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Cross Academy. Tất cả quyền được bảo lưu.</p>
+            <p class="sub-text">Phát triển bởi Q Furniture Team - Bình Dương</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for card animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add fade-in animation to sections when they come into view
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').forEach(section => {
+            sectionObserver.observe(section);
+        });
+
+        // Add some interactivity to cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-8px) scale(1)';
+            });
+        });
+
+        // Add click functionality to cards (optional)
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                console.log(`Clicked on ${category} training card`);
+                // Here you could add navigation to specific training pages
+            });
+        });
+
+        // Add loading animation on page load
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease-in-out';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Add scroll progress indicator (optional enhancement)
+        function updateScrollProgress() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+            
+            // You could create a progress bar here if desired
+        }
+
+        window.addEventListener('scroll', updateScrollProgress);
+
+        // Add responsive navigation toggle for mobile (if needed)
+        const nav = document.querySelector('.nav');
+        let isNavOpen = false;
+
+        // Mobile navigation enhancement
+        if (window.innerWidth <= 768) {
+            const navToggle = document.createElement('button');
+            navToggle.innerHTML = '☰';
+            navToggle.style.cssText = `
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+                display: block;
+                margin: 0 auto 1rem;
+            `;
+            
+            nav.insertBefore(navToggle, nav.firstChild);
+            
+            const navUl = nav.querySelector('ul');
+            navUl.style.display = 'none';
+            
+            navToggle.addEventListener('click', function() {
+                isNavOpen = !isNavOpen;
+                navUl.style.display = isNavOpen ? 'flex' : 'none';
+                this.innerHTML = isNavOpen ? '✕' : '☰';
+            });
+        }
+    </script>
+</body>
+</html>
